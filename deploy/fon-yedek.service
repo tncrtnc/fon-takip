@@ -1,0 +1,16 @@
+[Unit]
+Description=Fon takip günlük yedek (Acer)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/tunc/fon-takip
+Environment=HOME=/home/tunc
+ExecStart=/bin/bash /home/tunc/fon-takip/deploy/yedekle.sh
+TimeoutStartSec=600
+Nice=15
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,128 @@
+# ---------------------------------------------------------------------------
+# İzlenen fonlar. Sahip olmadıklarını da koy — ekleme kararı vermeden önce
+# nasıl davrandıklarını görmek işine yarar.
+# ---------------------------------------------------------------------------
+izlenen_fonlar: [TLY, DOH, TMV, THF, STI, LTL, IDI, KHA, YEF, TIE]
+
+fon_adlari:
+  TLY: Tera Portföy Birinci Serbest
+  DOH: Tera Portföy Dördüncü Hisse Senedi Serbest (TL)
+  TMV: Tera Portföy Algoritmik Stratejiler
+  THF: Tera Portföy Hisse Senedi (TL)
+  STI: Atlas Portföy Sentiment Serbest
+  LTL: Ahlatcı Portföy Hisse Senedi (TL)
+  IDI: Azimut Portföy İnşaat Sektörü Hisse
+  KHA: Pardus Portföy İkinci Hisse
+  YEF: Yapı Kredi Portföy BIST 30 Endeksi Hisse
+  TIE: İş Portföy BIST 30 Endeksi Hisse (TL)
+
+# ---------------------------------------------------------------------------
+# Kendi pozisyonların: toplam sermayenin yüzdesi olarak.
+# Bunları güncel tut — "gerçek maruziyet" hesabı buradan çıkıyor.
+# ---------------------------------------------------------------------------
+portfoy:
+  # Maruziyet hesabı bunlara dayanır. Pozisyon değişince tarihi de güncelle.
+  # Aşağıdakiler ÖRNEK değerlerdir — kendi pozisyonlarınla değiştir.
+  son_guncelleme: 2026-12-01
+  pozisyonlar:
+    THF: 10.0
+    YEF: 5.0
+
+# ---------------------------------------------------------------------------
+# Çekirdek küme: dört fonun da ortak taşıdığı, birbirine bağlı hisseler.
+# Bunlar birlikte hareket ediyor, dolayısıyla toplamları tek bir risk.
+# ---------------------------------------------------------------------------
+cekirdek_kume: [OZATD, DSTKF, PEKGY, TERA, TEHOL, TRHOL]
+
+# Seçilmiş eşikler — geriye dönük test yok. Rozete girer, kanıt değildir.
+esikler:
+  # Bir fonun tek bir hisseye ayırdığı ağırlık bunu aşarsa uyar
+  tek_hisse_agirligi: 20.0
+  # Çekirdek kümenin bir fon içindeki toplam ağırlığı
+  kume_agirligi: 40.0
+  # Look-through: tek bir hissenin TOPLAM SERMAYE içindeki payı.
+  # Asıl önemli eşik bu. %4 = 100.000 TL'lik sermayede 4.000 TL tek hissede.
+  tek_hisse_maruziyeti: 4.0
+  # Kaçış sinyali: tedavüldeki pay sayısı N günün N'inde düşerse
+  cikis_gun: 3
+  cikis_yuzde: 1.5
+  # Fon fiyatı dönem zirvesinden bu kadar geri çekilirse
+  drawdown_yuzde: 15.0
+
+# Ücret / çıkış süresi — TEFAS (Eylül 2026). Rozete girmez; Bakış’ta görünür.
+fon_kosul:
+  TLY:
+    yonetim_yillik: 2.00
+    valor_cikis: 2
+    stopaj: 17.5
+  DOH:
+    yonetim_yillik: 3.25
+    valor_cikis: 2
+    stopaj: 0
+  TMV:
+    yonetim_yillik: 2.00
+    valor_cikis: 3
+    stopaj: 17.5
+  THF:
+    yonetim_yillik: 2.25
+    valor_cikis: 2
+    stopaj: 0
+  STI:
+    yonetim_yillik: 3.25
+    valor_cikis: 2
+    stopaj: 17.5
+  LTL:
+    yonetim_yillik: 2.60
+    valor_cikis: 2
+    stopaj: 0
+  IDI:
+    yonetim_yillik: 2.95
+    valor_cikis: 2
+    stopaj: 0
+  KHA:
+    yonetim_yillik: 1.50
+    valor_cikis: 2
+    stopaj: 0
+  YEF:
+    yonetim_yillik: 2.01
+    valor_cikis: 2
+    stopaj: 0
+  TIE:
+    yonetim_yillik: 1.90
+    valor_cikis: 2
+    stopaj: 0
+
+# Alarmlar Telegram'a gitmez; kontrol çıktısı log'a yazılır.
+telegram: false
+
+tefas:
+  gun: 60
+
+# Haftalık değerlendirme (panelde "Haftalık yorum").
+# Günlük değerlendirme (panelde "Günlük yorum"). Hafta içi 10:00 TSİ.
+# Model: Claude Opus 4.8 (OpenRouter). Fable 5.1 token şişiriyor.
+yorum:
+  aktif: true
+  saglayici: openrouter   # auto | openrouter | anthropic | openai | kural
+  model: anthropic/claude-opus-4.8
+
+spk:
+  bulten_adedi: 3
+  # Bültende bu terimlerden biri geçerse haber ver
+  terimler:
+    - OZATD
+    - DSTKF
+    - PEKGY
+    - TEHOL
+    - TRHOL
+    - TERA
+    - Özata
+    - Destek Finans
+    - Tera Portföy
+    - Tera Yatırım
+    - Pardus Portföy
+    - Atlas Portföy
+    - Ahlatcı Portföy
+    - Azimut Portföy
+    - Yapı Kredi Portföy
+    - İş Portföy

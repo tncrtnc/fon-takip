@@ -1,0 +1,20 @@
+[Unit]
+Description=Fon takip günlük kontrol (KAP + TEFAS + SPK)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=tunc
+WorkingDirectory=/home/tunc/fon-takip
+Environment=HOME=/home/tunc
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/home/tunc/fon-takip/.env
+ExecStart=/home/tunc/fon-takip/.venv/bin/python3 /home/tunc/fon-takip/fon_takip.py kontrol
+TimeoutStartSec=900
+Nice=10
+StandardOutput=append:/home/tunc/fon-takip/fon_takip.log
+StandardError=append:/home/tunc/fon-takip/fon_takip.log
+
+[Install]
+WantedBy=multi-user.target

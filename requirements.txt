@@ -1,0 +1,5 @@
+requests>=2.32
+PyYAML>=6.0
+pdfplumber>=0.11
+pytest>=8.0
+flask>=3.0

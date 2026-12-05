@@ -1,0 +1,22 @@
+[Unit]
+Description=Fon takip web paneli
+
+[Service]
+Type=simple
+WorkingDirectory=/home/tunc/fon-takip
+Environment=HOME=/home/tunc
+Environment=PYTHONUNBUFFERED=1
+Environment=PANEL_HOST=0.0.0.0
+Environment=PANEL_PORT=5052
+EnvironmentFile=-/home/tunc/fon-takip/.env
+ExecStart=/home/tunc/fon-takip/.venv/bin/python3 /home/tunc/fon-takip/panel.py
+Restart=always
+RestartSec=5
+# Normal çalışma ~250 MB. Kaçak bir ayrıştırma makineyi (6 GB) swap'e sokmasın.
+MemoryHigh=1G
+MemoryMax=2G
+StandardOutput=append:/home/tunc/fon-takip/panel.log
+StandardError=append:/home/tunc/fon-takip/panel.log
+
+[Install]
+WantedBy=default.target

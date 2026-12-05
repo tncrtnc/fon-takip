@@ -1,0 +1,15 @@
+[Unit]
+Description=Fon takip Cloudflare tüneli
+
+[Service]
+Type=simple
+WorkingDirectory=/home/tunc/fon-takip
+EnvironmentFile=-/home/tunc/fon-takip/.env
+ExecStart=/home/tunc/bin/cloudflared tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+Restart=always
+RestartSec=8
+StandardOutput=append:/home/tunc/fon-takip/tunnel.log
+StandardError=append:/home/tunc/fon-takip/tunnel.log
+
+[Install]
+WantedBy=default.target

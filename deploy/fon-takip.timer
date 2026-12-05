@@ -1,0 +1,11 @@
+[Unit]
+Description=Run fon-takip daily at 10:00 and 20:00 TSİ
+
+[Timer]
+OnCalendar=*-*-* 07:00:00
+OnCalendar=*-*-* 17:00:00
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

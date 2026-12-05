@@ -1,0 +1,58 @@
+name: Fon takip
+
+# Her gün 07:00 ve 17:00 UTC = 10:00 ve 20:00 TSİ.
+# Ayrıca Actions sekmesinden elle de tetiklenebilir.
+on:
+  schedule:
+    - cron: "0 7 * * *"
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+
+# .durum.json'u geri commit edebilmek için
+permissions:
+  contents: write
+
+jobs:
+  takip:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Bağımlılıklar
+        run: pip install -r requirements.txt
+
+      - name: Testler
+        run: python -m pytest tests/ -q
+
+      - name: Kontrol
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python fon_takip.py kontrol
+
+      # Gönderilen alarmların kaydını repoya yaz ki bir sonraki çalışmada
+      # aynı alarm tekrar gelmesin.
+      - name: Durumu kaydet
+        run: |
+          if [[ -n $(git status --porcelain .durum.json) ]]; then
+            git config user.name  "fon-takip"
+            git config user.email "actions@github.com"
+            git add .durum.json
+            git commit -m "durum güncellendi [skip ci]"
+            git push
+          else
+            echo "Durum değişmedi."
+          fi
+
+      # Bir şey patlarsa sessizce kaybolmasın; log'u indirilebilir bırak.
+      - name: Log
+        if: failure()
+        run: |
+          echo "Çalışma başarısız. Yukarıdaki adım çıktısına bak."
+          echo "En sık sebep: TELEGRAM_* secret'ları tanımlı değil."

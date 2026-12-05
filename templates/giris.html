@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fon Takip — giriş</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh; margin: 0; display: grid; place-items: center;
+      background: linear-gradient(180deg, #eef0f4, #e4e6ec);
+      color: #1d1d1f;
+    }
+    form {
+      width: min(22rem, calc(100vw - 2rem));
+      background: rgba(255,255,255,.7);
+      border-radius: 22px; padding: 1.5rem;
+      box-shadow: 0 10px 40px rgba(15,23,42,.08);
+    }
+    h1 { font-size: 1.2rem; margin: 0 0 .35rem; }
+    p { color: #6e6e73; font-size: .85rem; margin: 0 0 1rem; }
+    input {
+      width: 100%; box-sizing: border-box; font: inherit;
+      padding: .7rem .85rem; border-radius: 12px; border: 1px solid #d2d2d7;
+      margin-bottom: .8rem;
+    }
+    button {
+      font: inherit; font-weight: 600; width: 100%;
+      padding: .7rem; border: 0; border-radius: 980px;
+      background: #1d1d1f; color: #fff; cursor: pointer;
+    }
+    .err { color: #d70015; font-size: .82rem; margin: 0 0 .8rem; }
+  </style>
+</head>
+<body>
+  <form method="post" action="/giris">
+    <h1>Fon Takip</h1>
+    <p>Panel anahtarını girin. iPhone uygulamasındaki ile aynıdır.</p>
+    {% if hata %}<p class="err">Anahtar hatalı.</p>{% endif %}
+    <input type="password" name="key" placeholder="API anahtarı" autofocus required>
+    <button type="submit">Giriş</button>
+  </form>
+</body>
+</html>

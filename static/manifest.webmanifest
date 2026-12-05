@@ -1,0 +1,22 @@
+{
+  "name": "Fon Takip",
+  "short_name": "Fon Takip",
+  "description": "Kişisel TEFAS ve KAP takip paneli",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e8eaef",
+  "theme_color": "#e8eaef",
+  "icons": [
+    {
+      "src": "/static/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

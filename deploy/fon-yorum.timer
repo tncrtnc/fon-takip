@@ -1,0 +1,12 @@
+[Unit]
+Description=Günlük fon yorumu — hafta içi 10:00 TSİ (07:00 UTC)
+
+[Timer]
+# Türkiye yaz saati uygulamıyor (UTC+3 sabit). 10:00 TSİ = 07:00 UTC.
+OnCalendar=Mon..Fri 07:00:00
+Persistent=true
+# Sabah TEFAS yenilemesiyle çakışmayı azaltmak için kısa gecikme.
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

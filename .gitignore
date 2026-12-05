@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.onbellek/
+.log
+.hata.log
+.DS_Store
+
+# .durum.json bilerek dışarıda bırakılmadı:
+# GitHub Actions bunu repoya yazarak alarm tekrarını engelliyor.
+
+# Sirlar
+.env
+.env.*
+!.env.example
+
+# Xcode kullanıcıya özel durum
+xcuserdata/
